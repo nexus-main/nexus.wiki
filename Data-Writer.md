@@ -29,6 +29,6 @@ For better performance, the data from the data sources is pipelined to the data 
 
 When the current file period is done, the `CloseAsync` method is invoked. This gives the `IDataWriter` the chance to flush the data to disk (if not already done) and close all open resources.
 
-The described process repeats for each time period.
+The described process repeats until all file periods are processed.
 
 (1) A `IDataWriter` instance is disposed automatically by Nexus when it implements the `IDisposable` interface.
