@@ -13,10 +13,10 @@ Task SetContextAsync(...);
 /* called whenever the database is reloaded */
 Task<List<ResourceCatalog>> GetCatalogsAsync(...);
 
-/* called whenever the time range is requested */
+/* called whenever the database time range is requested */
 Task<(DateTime Begin, DateTime End)> GetTimeRangeAsync(...);
 
-/* called whenever the availability is requested */
+/* called whenever the data availability is requested */
 Task<double> GetAvailabilityAsync(...);
 
 /* called whenever data is requested */
