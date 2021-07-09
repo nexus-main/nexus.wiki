@@ -27,7 +27,7 @@ When data shall be written into files of a certain type (e.g. CSV files), the co
 
 For better performance, the data from the data sources is pipelined to the data writer. Thus the size per write request depends on the data source settings. This may lead to more than one invocation of the `WriteAsync` method.
 
-When the current file period is done, the `CloseAsync` method is invoked. This gives the `IDataWriter` the chance to flush the data to disk (if it did already not happen before) and close all open resources.
+When the current file period is done, the `CloseAsync` method is invoked. This gives the `IDataWriter` the chance to flush the data to disk (if not already done) and close all open resources.
 
 The described process repeats for each time period.
 
