@@ -7,7 +7,7 @@ Since data may be stored in very heterogeneous databases, Nexus implements an ex
 The interface is defined as follows:
 
 ```cs
-/* called right after instantiation to provide the data location, parameters and a logger instance */
+/* called right after instantiation to provide the source URL, parameters and a logger instance */
 Task SetContextAsync(...);
 
 /* called whenever the database is reloaded */
