@@ -1,3 +1,5 @@
+
+[[Link Text|Data Model]]
 # Concept
 
 A read operation may be triggered in one of the following ways:
