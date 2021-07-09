@@ -31,4 +31,4 @@ When the current file period is done, the `CloseAsync` method is invoked. This g
 
 The described process repeats for each time period.
 
-(1) An `IDataWriter` instance is disposed automatically by Nexus when it implements the `IDisposable` interface.
+(1) A `IDataWriter` instance is disposed automatically by Nexus when it implements the `IDisposable` interface.
