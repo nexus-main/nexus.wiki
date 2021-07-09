@@ -32,4 +32,4 @@ A read operation may be triggered by either streaming or exporting of the data o
 
 With the collection of read requests passed to the `IDataSource`, the implementation may decide to load the data sequentially or in parallel and when everything is read, to return the results all at once.
 
-(1) An `IDataSource` instance is disposed automatically by Nexus when they implement the `IDisposable` interface.
+(1) A `IDataSource` instance is disposed automatically by Nexus when it implements the `IDisposable` interface.
