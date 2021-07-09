@@ -1,9 +1,33 @@
-# Concept
+# Background
 
-A read operation may be triggered in one of the following ways:
-- A user wants to visualize multiple catalog items.
+Since data may be stored in very heterogeneous databases, Nexus implements an extensibility mechanism to support load data from custom data sources. Whenever data from a certain data source is requests, a `DataSourceController` is instantiated which wraps a data source instance which in turn must implement the `IDataSource` interface.
 
-## Internal
+# IDataSource
 
+The interface is defined as follows:
 
-## API
+```cs
+/* called right after instantiation to provide the data location, parameters and a logger instance */
+Task SetContextAsync(...);
+
+/* called whenever the database is reloaded */
+Task<List<ResourceCatalog>> GetCatalogsAsync(...);
+
+/* called whenever the time range is requested */
+Task<(DateTime Begin, DateTime End)> GetTimeRangeAsync(...);
+
+/* called whenever the availability is requested */
+Task<double> GetAvailabilityAsync(...);
+
+/* called whenever data is requested */
+Task ReadAsync(...);
+```
+
+# Life Cycle
+`IDataSource` instances are short-lived to enable them to cache open connections or files handles and free them right when they are disposed. Thus, they are reinstantiated for every high-level request. 
+
+When the Nexus database is reloaded, the registered `IDataSources` are instantiated and then asked to provided one or more catalog definitions to Nexus. However, for example, when a user asks for the data availability, the `IDataSource` is instantiated again. Since it would be too resource consuming to reload the catalogs every time a simple request is made, subsequent instantiations will get previously provided catalogs passed back within the `SetContextAsync` method. The main reason for the `DataSourceController` to exist is to cache the catalogs and provide them back as needed.
+
+A read operation may be triggered by either streaming or exporting of the data of one or multiple catalog items. Grouped by the corresponding `IDataSource`, all read requests first arrive in a static method called `ReadAsync`, which is located in the `DataSourceController` type. From there the method distributes the read requests to the actual `DataSourceController` instances which forward it to the wrapped IDataSource instance. To keep the memory consumption low, the controller may decide to reduce the time period per request and repeat the reading step until all data has been loaded.
+
+With the collection of read requests passed to the `IDataSource`, the implementation may decide to load the data sequentially or in parallel and when everything is read, to return the results all at once.
