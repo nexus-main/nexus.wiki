@@ -31,6 +31,6 @@ When the current file period is done, the `CloseAsync` method is invoked. This g
 
 The described process repeats until all file periods are processed.
 
-All data provided are of type `float64` to avoid the need of a generic data writer. Another advantage of float numbers is that unlike integers they allow to express invalid numbers as `NaN`.
+All data provided are of type `float64` to avoid the need of a generic data writer. Another advantage of float numbers is that unlike integers they allow the expression of invalid numbers as `NaN`.
 
 (1) A `IDataWriter` instance is disposed automatically by Nexus when it implements the `IDisposable` interface.
