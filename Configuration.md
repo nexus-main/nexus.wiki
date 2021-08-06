@@ -6,8 +6,6 @@ The following configuration providers are supported (last one has highest preced
 
 2. [JSON](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/configuration/?view=aspnetcore-5.0#jcp): Loads a custom json file if the environment variable `NEXUS_PATHS__SETTINGS` points to an existing JSON file. If the variable is not set, the default path is `/etc/nexus/appsettings.json` (Linux) or `%appdata%\Nexus\appsettings.json` (Windows).
 
-3. [INI](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/configuration/?view=aspnetcore-5.0#jcp): Loads a custom json file if the environment variable `NEXUS_PATHS__SETTINGS` is set to an existing JSON file.
+3. [Environment Variables](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/configuration/?view=aspnetcore-5.0#environment-variables): All environment variables must be prefixed with `NEXUS_`, e.g. `NEXUS_PATHS__SETTINGS`.
 
-4. [Environment Variables](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/configuration/?view=aspnetcore-5.0#environment-variables): All environment variables must be prefixed with `NEXUS_`, e.g. `NEXUS_PATHS__SETTINGS`.
-
-5. [Command Line](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/configuration/?view=aspnetcore-5.0#command-line): Add or override settings using the command line.
+4. [Command Line](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/configuration/?view=aspnetcore-5.0#command-line): Add or override settings using the command line.
