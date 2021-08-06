@@ -1,3 +1,5 @@
+*Note:* This needs to be revised when API Versioning is implemented (see "Super issue").
+
 Nexus offers two interfaces: one to support extensions and one for the REST API. Thus, the following application parts should be versioned:
 
 - (1) Nexus application ([SemVer](https://semver.org/))
