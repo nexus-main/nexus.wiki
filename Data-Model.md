@@ -1,8 +1,8 @@
 The data model of Nexus is derived from the one defined by the The International Data Spaces Association (IDSA) in their [Reference Architecture Model](https://www.researchgate.net/profile/Boris-Otto/publication/325176822_IDS_Reference_Architecture_Model_Version_20/links/5afc2e8d458515c00b6f07af/IDS-Reference-Architecture-Model-Version-20.pdf).
 
-Hierarchy: [Catalog **1..n** Resource **1..n** Representation **1..n** Artifact]
+Hierarchy: [ResourceCatalog **1..n** Resource **1..n** Representation **1..n** Artifact]
 
-`Catalog`: Multiple resources can be combined into a catalog. In the context of time-series databases, a catalog could be seen as the collection of channels of a measurement system or a combined output of multiple measurement systems (measurement project).
+`Resource`: Multiple resources can be combined into a resource catalog. In the context of time-series databases, a resource catalog can be seen as the collection of channels of a measurement system or a combined output of multiple measurement systems (measurement project).
 
 `Resource:` The basic element in the data model is a resource. A channel or a variable of a measurement system can be represented as a resource. Thus it is described by name, unit, group and other metadata.
 
