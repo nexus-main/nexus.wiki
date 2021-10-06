@@ -70,5 +70,5 @@ _This convention is borrowed from [IConfiguration](https://docs.microsoft.com/en
 
 - Nullable
 - Validate e.g. Resource Id and Catalog Id via setters
-
+- Description property
 
