@@ -12,13 +12,16 @@ Hierarchy: [ResourceCatalog **1..n** Resource **1..n** Representation **1..n** A
 
 Whenever Nexus works with these elements, i.e. to read data, it combines an instance of each type described above and then calls it `CatalogItem`. So currently a `CatalogItem` is a tuple of a single `catalog`, `resource` and `representation` instance. The identifiers of each element can be combined into a path. This path is called `ResourcePath` and is of type `string`.
 
-### Detailed Design
+# Detailed Design
+
+## General
 
 - All catalogs from the data sources will eventually be merged into a single list of catalogs. In this process, the elements are cloned to avoid changing original items or array of items.
 
 - The `ResourceCatalog` and the `Resource` records own a property called `Metadata` which is a dictionary of key-value pairs. The values may be nested by storing a colon-limited list of path segments. Consider the following `json` string:
 
 ```json
+{
     "Type": "Falcon 9",
     "RelevantCoordinates": [
         {
@@ -31,8 +34,9 @@ Whenever Nexus works with these elements, i.e. to read data, it combines an inst
         }
     ]
 }
+```
 
-Within the metadata property `ResourceCatalog` or `Resource`, this would be represented as:
+To represent this metadata structure, you would do the following for the `ResourceCatalog` or `Resource`, respectively:
 
 ```cs
 catalog.Metadata["Type"] = "Falcon 9";
@@ -42,8 +46,27 @@ catalog.Metadata["RelevantCoordinates:1:Longitude"] = "28.4716636";
 catalog.Metadata["RelevantCoordinates:1:Latitude"] = "-80.5377597";
 ```
 
-This convention is borrowed from [IConfiguration](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/configuration/?view=aspnetcore-5.0&tabs=linux#hierarchical-configuration-data-1) to represent hierarchical metadata.
+_This convention is borrowed from [IConfiguration](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/configuration/?view=aspnetcore-5.0&tabs=linux#hierarchical-configuration-data-1) to represent hierarchical metadata._
 
-- All elements of the data model are of type `record` to make use of the implicit `GetHashCode` and `Equals` implementations and to make them immutable using the `init` keyword. This could be changed to `struct record` in future, once this type is available. The benefits would be much faster `List<struct>` [allocation speed](https://stackoverflow.com/a/29669763) and reduced garbage collection pressure.
+- All elements of the data model are of type `record` to make use of the implicit `GetHashCode` and `Equals` implementations and to make them immutable using the `init` keyword. Additionally, the `with` keyword is useful for making copies (otherwise a simple struct would be sufficient, too). This could be changed to `struct record` in future, once this type is available. The benefits would be much faster [array allocation speed](https://stackoverflow.com/a/29669763) and reduced garbage collection pressure.
 
-A `ResourceCatalog` consists of its `Id`, which is essentially the path of the catalog (example: `/path/to/catalog`). 
+## `ResourceCatalog`
+
+- A `ResourceCatalog` consists of an `Id`, which is essentially the hierarchical path to the catalog (example: `/path/to/catalog`). Catalogs from different data sources with same identifier will be merged. If a single data source provides two or more catalogs with the same identifier, an error will be raised.
+
+- As already mentioned, a `ResourceCatalog` holds a list of `Resources`.
+
+## `Resource`
+
+- A `Resource` consists of a catalog-unique `Id` which is the name of the resource (example: `Resource_1`). Resources from different data sources with same catalog and resource identifier will be merged. If a single data source provides two or more resources with the same catalog and resource identifier, an error will be raised.
+
+## `Representation`
+
+- A `Resource` consists of a resource-unique `Id` which is the name of the representation (example: `Representation_1`). Representations from different data sources with same catalog, resource and representation identifier will be merged. If a single data source provides two or more resources with the same catalog, resource and representation identifier, an error will be raised.
+
+.... continue here
+
+- Nullable
+- Validate e.g. Resource Id and Catalog Id via setters
+
+
