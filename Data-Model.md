@@ -2,7 +2,7 @@ The data model of Nexus is derived from the one defined by the The International
 
 Hierarchy: [ResourceCatalog **1..n** Resource **1..n** Representation **1..n** Artifact]
 
-`Resource`: Multiple resources can be combined into a resource catalog. In the context of time-series databases, a resource catalog can be seen as the collection of channels of a measurement system or a combined output of multiple measurement systems (measurement project).
+`ResourceCatalog`: Multiple resources can be combined into a resource catalog. In the context of time-series databases, a resource catalog can be seen as the collection of channels of a measurement system or a combined output of multiple measurement systems (measurement project).
 
 `Resource:` The basic element in the data model is a resource. A channel or a variable of a measurement system can be represented as a resource. Thus it is described by name, unit, group and other metadata.
 
