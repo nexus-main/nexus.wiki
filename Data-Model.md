@@ -16,8 +16,7 @@ Whenever Nexus works with these elements, i.e. to read data, it combines an inst
 
 - All catalogs from the data sources will eventually be merged into a single list of catalogs. In this process, the elements are cloned to avoid changing original items or array of items.
 
-- The `ResourceCatalog` and the `Resource` records own a property called `Metadata` which is a dictionary of key-value pairs. The values may be nested by storing making the a colon-limited list of path segments like 
-
+- The `ResourceCatalog` and the `Resource` records own a property called `Metadata` which is a dictionary of key-value pairs. The values may be nested by storing a colon-limited list of path segments. Consider the following `json` string:
 
 ```json
     "Type": "Falcon 9",
@@ -33,13 +32,17 @@ Whenever Nexus works with these elements, i.e. to read data, it combines an inst
     ]
 }
 
+Within the metadata property `ResourceCatalog` or `Resource`, this would be represented as:
+
 ```cs
 catalog.Metadata["Type"] = "Falcon 9";
-catalog.Metadata["Type"] = "Falcon 9";
-catalog.Metadata["Type"] = "Falcon 9";
+catalog.Metadata["RelevantCoordinates:0:Longitude"] = "28.4858401";
+catalog.Metadata["RelevantCoordinates:0:Latitude"] = "-80.5424245";
+catalog.Metadata["RelevantCoordinates:1:Longitude"] = "28.4716636";
+catalog.Metadata["RelevantCoordinates:1:Latitude"] = "-80.5377597";
 ```
 
-This is borrowed from 
+This convention is borrowed from [IConfiguration](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/configuration/?view=aspnetcore-5.0&tabs=linux#hierarchical-configuration-data-1) to represent hierarchical metadata.
 
 - All elements of the data model are of type `record` to make use of the implicit `GetHashCode` and `Equals` implementations and to make them immutable using the `init` keyword. This could be changed to `struct record` in future, once this type is available. The benefits would be much faster `List<struct>` [allocation speed](https://stackoverflow.com/a/29669763) and reduced garbage collection pressure.
 
