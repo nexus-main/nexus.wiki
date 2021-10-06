@@ -11,3 +11,36 @@ Hierarchy: [ResourceCatalog **1..n** Resource **1..n** Representation **1..n** A
 `Artifact`: Not yet supported but may be used to provide different versions of representations. This may be useful in combination with filter channels. Once the code has been changed, there should be a new artifact, so everyone can continue to work with the old code version.
 
 Whenever Nexus works with these elements, i.e. to read data, it combines an instance of each type described above and then calls it `CatalogItem`. So currently a `CatalogItem` is a tuple of a single `catalog`, `resource` and `representation` instance. The identifiers of each element can be combined into a path. This path is called `ResourcePath` and is of type `string`.
+
+### Detailed Design
+
+- All catalogs from the data sources will eventually be merged into a single list of catalogs. In this process, the elements are cloned to avoid changing original items or array of items.
+
+- The `ResourceCatalog` and the `Resource` records own a property called `Metadata` which is a dictionary of key-value pairs. The values may be nested by storing making the a colon-limited list of path segments like 
+
+
+```json
+    "Type": "Falcon 9",
+    "RelevantCoordinates": [
+        {
+            "Longitude": "28.4858401",
+            "Latitude": "-80.5424245"
+        },
+        {
+            "Longitude": "28.4716636",
+            "Latitude": "-80.5377597"
+        }
+    ]
+}
+
+```cs
+catalog.Metadata["Type"] = "Falcon 9";
+catalog.Metadata["Type"] = "Falcon 9";
+catalog.Metadata["Type"] = "Falcon 9";
+```
+
+This is borrowed from 
+
+- All elements of the data model are of type `record` to make use of the implicit `GetHashCode` and `Equals` implementations and to make them immutable using the `init` keyword. This could be changed to `struct record` in future, once this type is available. The benefits would be much faster `List<struct>` [allocation speed](https://stackoverflow.com/a/29669763) and reduced garbage collection pressure.
+
+A `ResourceCatalog` consists of its `Id`, which is essentially the path of the catalog (example: `/path/to/catalog`). 
