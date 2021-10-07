@@ -60,6 +60,8 @@ _This convention is borrowed from [IConfiguration](https://docs.microsoft.com/en
 
 - A `Resource` consists of a catalog-unique `Id` which is the name of the resource (example: `Resource_1`). Resources from different data sources with same catalog and resource identifier will be merged. If a single data source provides two or more resources with the same catalog and resource identifier, an error will be raised.
 
+A resource `Id` must be valid variable name, i.e. start with an ASCII upper case or lower case letter and continue with more letters, numbers or underscores. 
+
 - A `Resource` holds a list of `Representation`.
 
 ## `Representation`
