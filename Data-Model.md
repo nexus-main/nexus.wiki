@@ -54,6 +54,8 @@ _This convention is borrowed from [IConfiguration](https://docs.microsoft.com/en
 
 - A `ResourceCatalog` consists of an `Id`, which is essentially the hierarchical path to the catalog (example: `/path/to/catalog`). Catalogs from different data sources with same identifier will be merged. If a single data source provides two or more catalogs with the same identifier, an error will be raised.
 
+Allowed characters in a resource catalog `Id`: All bytes except NUL ('\0'), '/', '.' and '..' (same as Ext 4 https://en.wikipedia.org/wiki/Ext4).
+
 - A `ResourceCatalog` holds a list of `Resource`.
 
 ## `Resource`
