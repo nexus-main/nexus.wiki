@@ -54,7 +54,7 @@ _This convention is borrowed from [IConfiguration](https://docs.microsoft.com/en
 
 - A `ResourceCatalog` consists of an `Id`, which is essentially the hierarchical path to the catalog (example: `/path/to/catalog`). Catalogs from different data sources with same identifier will be merged. If a single data source provides two or more catalogs with the same identifier, an error will be raised.
 
-Allowed characters in a resource catalog `Id`: All bytes except NUL ('\0'), '/', '.' and '..' (same as Ext 4 https://en.wikipedia.org/wiki/Ext4). An `Id` must be rooted, i.e. start with a '/'.
+A catalog resource `Id` is similar to a Unix path, e.g. /A/B_2/c. It must be rooted and is not allowed to end with a slash. The segments must be valid variable names, i.e. start with an ASCII upper case or lower case letter and continue with more letters, numbers or underscores. 
 
 - A `ResourceCatalog` holds a list of `Resource`.
 
@@ -70,9 +70,4 @@ A resource `Id` must be valid variable name, i.e. start with an ASCII upper case
 
 - A `Resource` consists of a resource-unique `Id` which is the name of the representation (example: `Representation_1`). Representations from different data sources with same catalog, resource and representation identifier will be merged. If a single data source provides two or more resources with the same catalog, resource and representation identifier, an error will be raised.
 
-.... continue here
-
-- Nullable
-- Validate e.g. Resource Id and Catalog Id via setters
-- Description property
 
