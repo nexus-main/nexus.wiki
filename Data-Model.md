@@ -24,7 +24,7 @@ namespace Nexus.DataModel
 
 ## Resource
 
-This is the base element in the data model. Examples for a resource are a measurement channel or a variable of a measurement system. Thus it may be described by and id (= name), unit, group and other metadata. Additionally, a resource maintains a list of representations. 
+This is the base element in the data model. Examples for resources are a channels or a variables of a measurement system. Thus it may be described by and id (= name), unit, group and other metadata. Additionally, a resource maintains a list of representations. 
 
 A resource `Id` must be valid variable name, i.e. start with an ASCII upper case or lower case letter and continue with more letters, numbers or underscores. The `Id` must be unique within the containing catalog. The identifier it also the name of the resource (example: `Resource_1`). 
 
