@@ -4,7 +4,7 @@ The data model of Nexus is derived from the one defined by the The International
 
 Hierarchy: [`ResourceCatalog` **1..n** `Resource` **1..n** `Representation` **1..n** `Artifact`]
 
-Whenever Nexus works with these elements, i.e. to read data, it creates a `CatalogItem`, which is a tuple containing instances of a `catalog`, `resource` and `representation`. The identifiers of each element can be combined into a path. This path is called `ResourcePath`.
+Whenever Nexus works with these elements, i.e. to read data, it creates a `CatalogItem`, which is a tuple containing instances of a `ResourceCatalog`, `Resource` and `Representation`. The identifiers of each element can be combined into a path. This path is called `ResourcePath`.
 
 ## ResourceCatalog
 
