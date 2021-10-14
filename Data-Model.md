@@ -8,7 +8,7 @@ Whenever Nexus works with these elements, i.e. to read data, it creates a `Catal
 
 ## ResourceCatalog
 
-`ResourceCatalog`: A resource catalog is a collection of properties (= metadata) and resources. In the context of time-series databases, a resource catalog can be imagined as the collection of channels of a measurement system or a combined output of multiple measurement systems (measurement project). 
+A resource catalog is a collection of properties (= metadata) and resources. In the context of time-series databases, a resource catalog can be imagined as the collection of channels of a measurement system or a combined output of multiple measurement systems (measurement project). 
 
 A catalog resource `Id` is essentially the hierarchical location of the catalog (example: `/path/to/catalog`) and is similar to a Unix path. It must be rooted and is not allowed to end with a slash. The segments must be valid variable names, i.e. start with an ASCII upper case or lower case letter and continue with more letters, numbers or underscores. 
 
