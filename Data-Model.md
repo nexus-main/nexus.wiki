@@ -112,7 +112,6 @@ The Nexus GUI uses some predefined properties and diplays them directly. The pro
 
 - Description = Long description of the catalog. Will be rendered as Markdown.
 - ShortDescription = Single-line description of the catalog.
-- License = License text. Will be rendered as Markdown.
 - Contact = Contact person for the catalog.
 
 **Resource**
